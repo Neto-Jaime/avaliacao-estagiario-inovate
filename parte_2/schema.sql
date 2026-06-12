@@ -1,4 +1,4 @@
--- Criação da tabela de produtos
+-- Criação da tabela deprodu produtos
 
 CREATE TABLE Produtos (
     ID_Produto INTEGER PRIMARY KEY,
@@ -15,3 +15,17 @@ CREATE TABLE Compras (
     FOREIGN KEY (ID_Produto)
         REFERENCES Produtos(ID_Produto)
 );
+
+-- Inserido os produto
+
+INSERT INTO Produtos VALUES
+(1, 'Arroz', 15.00),
+(2, 'Feijao', 8.00),
+(3, 'Oleo', 5.00);
+
+-- Inserido das compras
+
+INSERT INTO Compras VALUES
+(101, 1, 2),
+(102, 2, 1),
+(103, 3, 3);
