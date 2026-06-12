@@ -26,6 +26,9 @@ class CalculadoraCompra:
     
     
     def exibir_resumo(self, produtos):
+        if not produtos:
+            print("\n[AVISO] Nenhum produto na lista para exibir resumo.")
+            return
 
         print("\n=== RESUMO DA COMPRA ===")
 
