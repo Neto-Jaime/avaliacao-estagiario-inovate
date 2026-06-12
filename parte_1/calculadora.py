@@ -1,18 +1,23 @@
 class CalculadoraCompra:
-    """
-    Calcula o valor total da compra.
-    """
-    def calcular_total(self, produtos):
-        total = 0
-
+    
+    def validar_produtos(self, produtos):
         for produto in produtos:
+
             if produto.quantidade <= 0:
                 raise ValueError(f"Quantidade inválida para {produto.nome}")
+
             if produto.preco < 0:
                 raise ValueError(f"Preço inválido para {produto.nome}")
-            
-            total += produto.quantidade * produto.preco
 
+
+    def calcular_total(self, produtos):
+        """
+        Calcula o valor total da compra.
+        """
+        self.validar_produtos(produtos)
+        total = 0
+        for produto in produtos:           
+            total += produto.quantidade * produto.preco
         return total
     
     
