@@ -31,3 +31,21 @@ GROUP BY
     p.Nome_Produto
 ORDER BY Quantidade_Total DESC
 LIMIT 1;
+
+-- ==================================================
+                -- QUESTÃO 3
+    -- Quantidade total comprada por produto
+-- ==================================================
+
+SELECT
+    p.ID_Produto,
+    p.Nome_Produto,
+    COALESCE(SUM(c.Quantidade), 0) AS Quantidade_Total
+FROM Produtos p
+LEFT JOIN Compras c
+    ON p.ID_Produto = c.ID_Produto
+GROUP BY
+    p.ID_Produto,
+    p.Nome_Produto
+ORDER BY
+    p.ID_Produto;
