@@ -23,3 +23,17 @@ class CalculadoraCompra:
         if total > 100:
             return total * 0.10
         return 0
+    
+    
+    def exibir_resumo(self, produtos):
+
+        print("\n=== RESUMO DA COMPRA ===")
+
+        for produto in produtos:
+            subtotal_produto = (produto.quantidade * produto.preco)
+
+            print(
+                f"{produto.nome} | "
+                f"Qtd: {produto.quantidade} | "
+                f"Preço: R$ {produto.preco:.2f} | "
+                f"Subtotal: R$ {subtotal_produto:.2f}")
