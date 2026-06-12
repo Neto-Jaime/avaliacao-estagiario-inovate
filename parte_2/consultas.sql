@@ -1,6 +1,6 @@
 -- ==================================================
--- QUESTÃO 1
--- Valor total de cada compra
+            --       QUESTÃO 1
+            -- Valor total de cada compra
 -- ==================================================
 
 SELECT
@@ -12,3 +12,22 @@ SELECT
 FROM Compras c
 INNER JOIN Produtos p
     ON c.ID_Produto = p.ID_Produto;
+
+
+-- ==================================================
+              --      QUESTÃO 2
+                -- Produto mais vendido
+-- ==================================================
+
+SELECT
+    p.ID_Produto,
+    p.Nome_Produto,
+    SUM(c.Quantidade) AS Quantidade_Total
+FROM Produtos p
+INNER JOIN Compras c
+    ON p.ID_Produto = c.ID_Produto
+GROUP BY
+    p.ID_Produto,
+    p.Nome_Produto
+ORDER BY Quantidade_Total DESC
+LIMIT 1;
